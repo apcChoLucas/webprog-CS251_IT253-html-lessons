@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sancho Angelo S. Lucas | Personal Profile</title>
-  <link rel="stylesheet" href="css/binbows.css?version=0.6">
+  <link rel="stylesheet" href="css/binbows.css?version=0.7">
 </head>
 <body>
 
@@ -83,14 +83,16 @@
       </div>
     </section>
 
-    <!-- 4. GOALS IN LIFE (Bottom Left) -->
+    <!-- 4. GOALS IN LIFE (Bottom Left - Larger Image & Centered Text) -->
     <section class="tile tile-goals" style="--tile-color: #603CBA;">
-      <div class="tile-header">
+      <div class="tile-header goals-header">
         <h2>Goals in Life</h2>
       </div>
       <div class="tile-body goals-layout">
         <img src="./images/Dog Question.jpg" alt="Goal" class="goal-img">
-        <p>To graduate, give my mom a good life, have a family of my own, be successful, happy, and content when I grow old, and do more good deeds.</p>
+        <div class="goal-text-box">
+          <p>To graduate, give my mom a good life, have a family of my own, be successful, happy, and content when I grow old, and do more good deeds.</p>
+        </div>
       </div>
     </section>
 
@@ -119,15 +121,24 @@
       <div class="hobbies-viewer">
         <div class="carousel-frame">
           <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Previous image">&#10094;</button>
-          <img id="carouselImage" src="./images/CODM1.jpg" alt="Gallery Preview">
+          <img id="carouselImage" src="./images/CODM1.jpg" alt="Gallery Preview" title="Click to enlarge">
           <button class="carousel-btn next-btn" id="nextBtn" aria-label="Next image">&#10095;</button>
           <div class="image-caption-overlay" id="imageCaption">Former Call of Duty: Mobile MP (SND) and BR (Solo) Player</div>
         </div>
-        <p class="showing-label">Showing: <span id="showingCategory">Games</span> (<span id="imageCounter">1/9</span>)</p>
+        <p class="showing-label">Showing: <span id="showingCategory">Games</span> (<span id="imageCounter">1/9</span>) &bull; Click image to enlarge</p>
       </div>
     </section>
 
   </main>
+
+  <!-- FULL-SCREEN IMAGE LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close enlarged image">&times;</button>
+      <img id="lightboxImg" src="" alt="Enlarged Preview">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
 
   <script src="js/overall.js"></script>
 </body>

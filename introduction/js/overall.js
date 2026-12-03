@@ -130,6 +130,53 @@ nextBtn.addEventListener("click", () => {
   updateGallery();
 });
 
+/* === FULL-SCREEN LIGHTBOX MODAL === */
+const lightboxModal = document.getElementById("lightboxModal");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxClose = document.getElementById("lightboxClose");
+
+function openLightbox(src, captionText) {
+  lightboxImg.src = src;
+  lightboxImg.alt = captionText;
+  lightboxCaption.textContent = captionText;
+  lightboxModal.classList.add("open");
+  lightboxModal.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  lightboxModal.classList.remove("open");
+  lightboxModal.setAttribute("aria-hidden", "true");
+}
+
+// Click carousel image to enlarge
+carouselImage.addEventListener("click", () => {
+  const currentItem = galleryData[currentCategory][currentIndex];
+  openLightbox(currentItem.src, currentItem.caption);
+});
+
+// Also allow clicking the Education & Course image to enlarge
+eduImg.addEventListener("click", () => {
+  const currentEdu = educationData[currentEduIndex];
+  openLightbox(currentEdu.img, `${currentEdu.title} (${currentEdu.years})`);
+});
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+// Close when clicking the dark backdrop outside the modal box
+lightboxModal.addEventListener("click", (e) => {
+  if (e.target === lightboxModal) {
+    closeLightbox();
+  }
+});
+
+// Close when pressing the Escape key
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && lightboxModal.classList.contains("open")) {
+    closeLightbox();
+  }
+});
+
 // Initialize both sections on load
 updateEducation();
 updateGallery();
