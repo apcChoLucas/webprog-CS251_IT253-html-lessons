@@ -1,86 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/rwd.css?version=0.1">
   <title>Sancho Angelo S. Lucas | Personal Profile</title>
-
+  <link rel="stylesheet" href="css/binbows.css?version=0.2">
 </head>
-    <body>
-    <center>
-      
-<div class="grid-container">
+<body>
+  <script src="js/overall.js"></script>
 
-<div class="header"><h1>Sancho's Personal Website</h1></div>
+  <header class="site-header">
+    <h1>Sancho's Personal Website</h1>
+    <span class="subtitle">Start // Personal Profile</span>
+  </header>
 
-<div class="menu">
-  <ul>
-    <li>The Flight</li>
-    <li>The City</li>
-    <li>The Island</li>
-    <li>The Food</li>
-  </ul>
-</div>
+  <main class="metro-grid">
+    
+    <!-- 1. ABOUT ME (Top Left) -->
+    <section class="tile tile-about" style="--tile-color: #00ABA9;">
+      <div class="tile-header">
+        <h2>About Me</h2>
+      </div>
+      <div class="tile-body about-details">
+        <p class="name-highlight">Sancho Angelo S. Lucas</p>
+        <ul class="info-list">
+          <li><strong>Program:</strong> BS Information Technology</li>
+          <li><strong>Alma Mater:</strong> CMSHS (2019 – 2025, With High Honors)</li>
+          <li><strong>Focus:</strong> Hardware tinkering, software development, and competitive gaming</li>
+          <li><strong>Traits:</strong> Systematic organizer, hardware/software enthusiast, and completionist</li>
+        </ul>
+      </div>
+    </section>
 
-<div class="content">
-  <h1>The City</h1>
-  <p>Chania is the capital of the Chania region on the island of Crete.</p>
-  <p>The city can be divided in two parts, the old town and the modern city. The old town is situated next to the old harbour and is the matrix around which the whole urban area was developed.</p>
-  <p>Chania lies along the north west coast of the island Crete.</p>
-</div>  
+    <!-- 2. EDUCATION & COURSE (Top Right) -->
+    <section class="tile tile-education" style="--tile-color: #2D89EF;">
+      <div class="tile-header">
+        <h2>Education &amp; Course</h2>
+      </div>
+      <div class="tile-body edu-layout">
+        <img src="./images/CMSHS.jpg" alt="CMSHS" class="edu-img">
+        <div class="edu-text">
+          <p class="course-title">BS Information Technology</p>
+          <p><strong>2019 - 2025 (JHS–SHS)</strong></p>
+          <p>Graduated <em>With High Honors</em></p>
+          <p>Various achievements in Mathematics, Science, and Research.</p>
+        </div>
+      </div>
+    </section>
 
-<div class="facts">
-  <h2>Facts:</h2>
-  <ul>
-    <li>Chania is a city on the island of Crete</li>
-    <li>Crete is a Greek island in the Mediterranean Sea</li>
-  </ul>
-</div>
+    <!-- 3. IT EXPERIENCE (Middle Left) -->
+    <section class="tile tile-experience" style="--tile-color: #DA532C;">
+      <div class="tile-header">
+        <h2>IT Experience</h2>
+      </div>
+      <div class="tile-body">
+        <p><strong>Languages:</strong> HTML, CSS, JavaScript, Java, Python</p>
+        <p><strong>Tools &amp; Databases:</strong> OutSystems, Cisco Packet Tracer, MySQL</p>
+      </div>
+    </section>
 
-<div class="footer"><p>Resize the browser window to see the responsive effect.</p></div>
-  
-</div>
-      <hr>
-    <h2>About Me</h2>
-      <h3>I like to tinker gadgets (a lot)</h3>
-      <img src="./images/2ds.jpg" alt="2ds">
-      <img src="./images/Calc.jpg" alt="Calc"> 
-      <img src="./images/Dell.jpg" alt="Dell"> <br>
-      <img src="./images/Lenovo.jpg" alt="Lenovo"> 
-      <img src="./images/MDell.jpg" alt="MDell">
-      <img src="./images/MLenovo.jpg" alt="MLenovo"> <br>
-      <h3>I like to play (also a lot)</h3> 
-      <img src="./images/CODM1.jpg" alt="CODM">
-      <img src="./images/PUBG1.jpg" alt="PUBG"> 
-      <img src="./images/SM1.jpg" alt="SM"> <br>
-      <img src="./images/PU1.jpg" alt="PU"> 
-      <img src="./images/ML1.jpg" alt="ML"> 
-      <img src="./images/PTCG.jpg" alt="PTCG"> <br>  
-      <img src="./images/HSR1.jpg" alt="HSR">
-      <img src="./images/HSR2.jpg" alt="HSR">
-      <img src="./images/MLA1.jpg" alt="MLA"> <br>
-      <hr>
-    <h2>Education / Achievements</h2> 
-      <img src="./images/CMSHS.jpg" alt="CMSHS" width="250" height="250"> <br>
-      <h3>2019 - 2025 (JHS-SHS)</h3>
-      <h3>With High Honors</h3>
-      <h3>Various achievements in the fields of Mathematics, Science, and Research</h3>
-      <hr>
-    <h2>Course</h2>
-      <h3>BS Information Technology</h3>
-      <hr>
-    <h2>IT Experience</h2>
-      <h3>Basic knowledge of HTML, CSS, JavaScript, Java, Python</h3>
-      <h3>As well as Outsystems, Cisco Packet Tracer, and MySQL</h3>
-      <hr>
-    <h2>Hobbies & Interests</h2>
-      <h3>Just like earlier, my hobbies and interest include gaming, tinkering with gadgets, studying hardware and software, organizing and inventory keeping, sleeping, eating, japanese media and culture, listening to various genres of music, and cleaning.</h3>
-      <hr>
-    <h2>Goals In Life / Dream</h2>
-    <img src="./images/Dog Question.jpg" alt="dog" width="500" height="500">
-      <h3>To graduate, give my mom a good life, have a family of my own, be succesful, happy, and content when I grow old, and do more good deeds.</h3>
-    </center>
+    <!-- 4. GOALS IN LIFE (Bottom Left) -->
+    <section class="tile tile-goals" style="--tile-color: #603CBA;">
+      <div class="tile-header">
+        <h2>Goals in Life</h2>
+      </div>
+      <div class="tile-body goals-layout">
+        <img src="./images/Dog Question.jpg" alt="Goal" class="goal-img">
+        <p>To graduate, give my mom a good life, have a family of my own, be successful, happy, and content when I grow old, and do more good deeds.</p>
+      </div>
+    </section>
+
+    <!-- 5. HOBBIES & INTERESTS (Bottom Right - Large Interactive Tile) -->
+    <section class="tile tile-hobbies" style="--tile-color: #00A300;">
+      <div class="hobbies-content">
+        <span class="tag-badge">Me touching grass &amp; screens</span>
+        <h2>Hobbies &amp; Interests</h2>
+        <p class="hobbies-desc">
+          Gaming, tinkering with gadgets, studying hardware and software, organizing and inventory keeping, sleeping, eating, Japanese media and culture, listening to various genres of music, and cleaning.
+        </p>
+
+        <!-- 3 Category Navigation Buttons -->
+        <div class="category-nav" role="tablist">
+          <button class="nav-pill active" data-category="Games">Games</button>
+          <button class="nav-pill" data-category="Tinker">Tinker</button>
+          <button class="nav-pill" data-category="Likes">Likes</button>
+        </div>
+
+        <div class="goal-callout">
+          <strong>Current Grind:</strong> Mastering hardware/software setups and hitting 100% completion across favorite titles.
+        </div>
+      </div>
+
+      <!-- Image Carousel Viewer (Image 3 Style) -->
+      <div class="hobbies-viewer">
+        <div class="carousel-frame">
+          <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Previous image">&#10094;</button>
+          <img id="carouselImage" src="./images/CODM1.jpg" alt="Gallery Preview">
+          <button class="carousel-btn next-btn" id="nextBtn" aria-label="Next image">&#10095;</button>
+          <div class="image-caption-overlay" id="imageCaption">Call of Duty: Mobile</div>
+        </div>
+        <p class="showing-label">Showing: <span id="showingCategory">Games</span> (<span id="imageCounter">1/5</span>)</p>
+      </div>
+    </section>
+
+  </main>
 
 </body>
 </html>

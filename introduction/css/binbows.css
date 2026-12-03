@@ -1,0 +1,302 @@
+/* === RESET & WINDOWS 8 BASE === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #003643; /* Classic Windows 8 Deep Teal */
+  background-image: radial-gradient(circle at 20% 20%, #004d5e 0%, #002833 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 28px 40px;
+}
+
+/* === HEADER === */
+.site-header {
+  max-width: 1320px;
+  margin: 0 auto 22px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.site-header h1 {
+  font-size: 2.4rem;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+}
+
+.site-header .subtitle {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+}
+
+/* === IMAGE 1 ASYMMETRIC GRID LAYOUT === */
+.metro-grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+  /* 12-column grid to match Image 1's exact column widths */
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "about about about about about about about edu edu edu edu edu"
+    "exp   exp   exp   exp   exp   hobbies hobbies hobbies hobbies hobbies hobbies hobbies"
+    "goals goals goals goals goals hobbies hobbies hobbies hobbies hobbies hobbies hobbies";
+}
+
+.tile-about      { grid-area: about; }
+.tile-education  { grid-area: edu; }
+.tile-experience { grid-area: exp; }
+.tile-goals      { grid-area: goals; }
+.tile-hobbies    { grid-area: hobbies; }
+
+/* === WINDOWS 8 TILE & BORDER SILHOUETTE (IMAGE 2) === */
+.tile {
+  /* Individual tile color variable defined inline on each section */
+  background-color: color-mix(in srgb, var(--tile-color) 22%, #002b36);
+  border: 2px solid var(--tile-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, outline 0.15s ease, background-color 0.2s ease;
+}
+
+.tile:hover {
+  background-color: color-mix(in srgb, var(--tile-color) 32%, #002b36);
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: -2px;
+}
+
+.tile-header h2 {
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: #ffffff;
+  border-bottom: 1px solid color-mix(in srgb, var(--tile-color) 55%, transparent);
+  padding-bottom: 6px;
+}
+
+.tile-body p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 8px;
+}
+
+/* === ABOUT ME DETAILS === */
+.name-highlight {
+  font-size: 1.15rem !important;
+  font-weight: 600;
+  color: #7ee8e6 !important;
+}
+
+.info-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.93rem;
+}
+
+.info-list li strong {
+  color: #ffffff;
+}
+
+/* === EDUCATION & GOALS SUB-LAYOUTS === */
+.edu-layout,
+.goals-layout {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.edu-img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border: 1px solid var(--tile-color);
+  flex-shrink: 0;
+}
+
+.goal-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid var(--tile-color);
+  flex-shrink: 0;
+}
+
+.course-title {
+  font-size: 1.1rem !important;
+  font-weight: 600;
+  color: #8bc4ff !important;
+}
+
+/* === HOBBIES & INTERESTS (IMAGE 3 CAROUSEL COMPONENT) === */
+.tile-hobbies {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.hobbies-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tag-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  background-color: var(--tile-color);
+  color: #ffffff;
+}
+
+.hobbies-content h2 {
+  font-size: 1.65rem;
+  font-weight: 400;
+}
+
+.hobbies-desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 3 Navigation Buttons (Games, Tinker, Likes) */
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.nav-pill {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid var(--tile-color);
+  padding: 6px 16px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-pill:hover {
+  background-color: rgba(0, 163, 0, 0.35);
+}
+
+.nav-pill.active {
+  background-color: var(--tile-color);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.goal-callout {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-left: 3px solid var(--tile-color);
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Right Side Image Viewer */
+.hobbies-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #001b22;
+  border: 2px solid var(--tile-color);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  width: 34px;
+  height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.15s ease;
+}
+
+.carousel-btn:hover {
+  background-color: var(--tile-color);
+}
+
+.prev-btn { left: 8px; }
+.next-btn { right: 8px; }
+
+.image-caption-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  padding: 16px 12px 8px 12px;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.showing-label {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.showing-label span {
+  font-weight: 600;
+  color: #7dff7d;
+}
+
+/* === RESPONSIVE BREAKPOINTS === */
+@media (max-width: 1024px) {
+  .metro-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "about"
+      "edu"
+      "exp"
+      "goals"
+      "hobbies";
+  }
+
+  .tile-hobbies {
+    grid-template-columns: 1fr;
+  }
+}
