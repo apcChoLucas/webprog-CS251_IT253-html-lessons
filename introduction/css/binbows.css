@@ -1,4 +1,4 @@
-/* === RESET & WINDOWS 8 FULL-VIEWPORT BASE === */
+/* === RESET & WINDOWS 8 FIXED-VIEWPORT BASE === */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -10,8 +10,10 @@ body {
   background-color: #003643;
   background-image: radial-gradient(circle at 20% 20%, #004d5e 0%, #002833 100%);
   color: #ffffff;
-  min-height: 100dvh;
-  padding: clamp(14px, 2.2vw, 36px);
+  /* Lock exact viewport height on desktop so it never scrolls */
+  height: 100dvh;
+  overflow: hidden;
+  padding: clamp(12px, 1.8vh, 28px) clamp(14px, 2.2vw, 36px);
   display: flex;
   flex-direction: column;
 }
@@ -20,22 +22,23 @@ body {
 .site-header {
   width: 100%;
   max-width: 1800px;
-  margin: 0 auto clamp(12px, 1.5vh, 22px) auto;
+  margin: 0 auto clamp(8px, 1.2vh, 18px) auto;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .site-header h1 {
-  font-size: clamp(1.65rem, 2.4vw, 2.6rem);
+  font-size: clamp(1.5rem, 2.2vw, 2.4rem);
   font-weight: 300;
   letter-spacing: -0.5px;
 }
 
 .site-header .subtitle {
-  font-size: clamp(0.85rem, 1vw, 1.05rem);
+  font-size: clamp(0.82rem, 0.95vw, 1rem);
   color: rgba(255, 255, 255, 0.7);
   font-weight: 300;
 }
@@ -46,10 +49,12 @@ body {
   max-width: 1800px;
   margin: 0 auto;
   flex: 1;
+  min-height: 0; /* Critical: prevents grid rows from overflowing 100dvh */
   display: grid;
-  gap: clamp(12px, 1.2vw, 18px);
+  gap: clamp(10px, 1.1vw, 16px);
   grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: 0.85fr auto 1fr;
+  /* Balanced row fractions that fit cleanly inside 100dvh */
+  grid-template-rows: minmax(0, 0.9fr) minmax(0, auto) minmax(0, 1fr);
   grid-template-areas:
     "about about about about about about about edu edu edu edu edu"
     "exp   exp   exp   exp   exp   hobbies hobbies hobbies hobbies hobbies hobbies hobbies"
@@ -68,7 +73,8 @@ body {
   border: 2px solid var(--tile-color);
   border-radius: 6px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  padding: clamp(16px, 1.6vw, 26px);
+  padding: clamp(12px, 1.3vh, 22px) clamp(14px, 1.5vw, 24px);
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -82,31 +88,32 @@ body {
 }
 
 .tile-header h2 {
-  font-size: clamp(1.2rem, 1.4vw, 1.55rem);
+  font-size: clamp(1.1rem, 1.3vw, 1.45rem);
   font-weight: 400;
-  margin-bottom: 12px;
+  margin-bottom: clamp(6px, 0.9vh, 12px);
   color: #ffffff;
   border-bottom: 1px solid color-mix(in srgb, var(--tile-color) 55%, transparent);
-  padding-bottom: 6px;
+  padding-bottom: 5px;
 }
 
 .tile-body {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 .tile-body p {
-  font-size: clamp(0.9rem, 0.95vw, 1.05rem);
-  line-height: 1.5;
+  font-size: clamp(0.84rem, 0.9vw, 1rem);
+  line-height: 1.42;
   color: rgba(255, 255, 255, 0.92);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 /* === ABOUT ME DETAILS === */
 .name-highlight {
-  font-size: clamp(1.05rem, 1.2vw, 1.3rem) !important;
+  font-size: clamp(1rem, 1.15vw, 1.25rem) !important;
   font-weight: 600;
   color: #7ee8e6 !important;
 }
@@ -114,8 +121,8 @@ body {
 .info-list {
   list-style: none;
   display: grid;
-  gap: 7px;
-  font-size: clamp(0.88rem, 0.95vw, 1.02rem);
+  gap: clamp(4px, 0.6vh, 7px);
+  font-size: clamp(0.83rem, 0.9vw, 0.98rem);
 }
 
 .info-list li strong {
@@ -128,8 +135,8 @@ body {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid color-mix(in srgb, var(--tile-color) 55%, transparent);
-  margin-bottom: 12px;
-  padding-bottom: 6px;
+  margin-bottom: clamp(6px, 0.9vh, 12px);
+  padding-bottom: 5px;
 }
 
 .edu-header-bar h2 {
@@ -148,7 +155,7 @@ body {
   flex-direction: row !important;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .edu-nav-btn {
@@ -156,9 +163,9 @@ body {
   color: #ffffff;
   border: 1px solid color-mix(in srgb, var(--tile-color) 70%, white);
   border-radius: 4px;
-  width: 32px;
-  height: 44px;
-  font-size: 1.1rem;
+  width: 30px;
+  height: 42px;
+  font-size: 1.05rem;
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.15s ease;
@@ -171,26 +178,27 @@ body {
 .edu-layout {
   display: flex;
   flex: 1;
-  gap: 16px;
+  min-width: 0;
+  gap: 14px;
   align-items: center;
 }
 
 .edu-level-badge {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 2px 8px;
   background-color: var(--tile-color);
   border-radius: 3px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .edu-img,
 .goal-img {
-  width: clamp(95px, 7.5vw, 130px);
-  height: clamp(95px, 7.5vw, 130px);
+  width: clamp(82px, 6.8vw, 118px);
+  height: clamp(82px, 6.8vw, 118px);
   object-fit: cover;
   border: 1px solid var(--tile-color);
   border-radius: 4px;
@@ -198,7 +206,7 @@ body {
 }
 
 .course-title {
-  font-size: clamp(1rem, 1.15vw, 1.25rem) !important;
+  font-size: clamp(0.95rem, 1.08vw, 1.18rem) !important;
   font-weight: 600;
   color: #8bc4ff !important;
 }
@@ -206,7 +214,7 @@ body {
 /* === GOALS SUB-LAYOUT === */
 .goals-layout {
   flex-direction: row !important;
-  gap: 18px;
+  gap: 16px;
   align-items: center;
   justify-content: flex-start;
 }
@@ -215,37 +223,39 @@ body {
 .tile-hobbies {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
-  gap: clamp(16px, 1.8vw, 26px);
+  gap: clamp(14px, 1.6vw, 24px);
   align-items: center;
 }
 
 .hobbies-content {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: center;
+  gap: clamp(8px, 1vh, 12px);
+  min-height: 0;
 }
 
 .tag-badge {
   display: inline-block;
   width: fit-content;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  padding: 4px 10px;
+  padding: 3px 9px;
   background-color: var(--tile-color);
   border-radius: 4px;
   color: #ffffff;
 }
 
 .hobbies-content h2 {
-  font-size: clamp(1.35rem, 1.65vw, 1.85rem);
+  font-size: clamp(1.25rem, 1.55vw, 1.75rem);
   font-weight: 400;
 }
 
 .hobbies-desc {
-  font-size: clamp(0.88rem, 0.92vw, 1rem);
-  line-height: 1.5;
+  font-size: clamp(0.82rem, 0.88vw, 0.96rem);
+  line-height: 1.45;
   color: rgba(255, 255, 255, 0.88);
 }
 
@@ -253,7 +263,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 4px 0;
+  margin: 2px 0;
 }
 
 .nav-pill {
@@ -261,9 +271,9 @@ body {
   color: #ffffff;
   border: 1.5px solid var(--tile-color);
   border-radius: 4px;
-  padding: 6px 16px;
+  padding: 5px 14px;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -282,9 +292,9 @@ body {
   background-color: rgba(0, 0, 0, 0.25);
   border-left: 3px solid var(--tile-color);
   border-radius: 0 4px 4px 0;
-  padding: 10px 12px;
-  font-size: 0.86rem;
-  line-height: 1.4;
+  padding: 8px 11px;
+  font-size: clamp(0.8rem, 0.84vw, 0.9rem);
+  line-height: 1.38;
   color: rgba(255, 255, 255, 0.9);
 }
 
@@ -296,15 +306,15 @@ body {
   justify-content: center;
   width: 100%;
   height: 100%;
-  gap: 8px;
+  min-height: 0;
+  gap: 6px;
 }
 
 .carousel-frame {
   position: relative;
   width: 100%;
-  height: 100%;
-  min-height: 220px;
-  max-height: 360px;
+  flex: 1;
+  min-height: 0;
   background-color: #001b22;
   border: 2px solid var(--tile-color);
   border-radius: 5px;
@@ -329,9 +339,9 @@ body {
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 4px;
-  width: 36px;
-  height: 46px;
-  font-size: 1.2rem;
+  width: 34px;
+  height: 44px;
+  font-size: 1.15rem;
   cursor: pointer;
   z-index: 2;
   transition: background-color 0.15s ease;
@@ -350,14 +360,15 @@ body {
   left: 0;
   right: 0;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
-  padding: 16px 12px 8px 12px;
-  font-size: 0.88rem;
+  padding: 14px 12px 6px 12px;
+  font-size: 0.85rem;
   text-align: center;
 }
 
 .showing-label {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   color: rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
 }
 
 .showing-label span {
@@ -365,10 +376,12 @@ body {
   color: #7dff7d;
 }
 
-/* === TABLET & SMALL LAPTOP BREAKPOINT (681px – 1100px) === */
+/* === TABLET & SMALL LAPTOP BREAKPOINT (<= 1100px: Allow scrolling so stacked cards fit) === */
 @media (max-width: 1100px) {
   body {
     height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
   }
 
   .metro-grid {
@@ -382,6 +395,10 @@ body {
 
   .tile-hobbies {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .carousel-frame {
+    min-height: 220px;
   }
 }
 
