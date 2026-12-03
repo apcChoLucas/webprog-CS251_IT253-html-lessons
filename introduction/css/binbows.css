@@ -1,3 +1,4 @@
+/* // Base Reset */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -33,7 +34,7 @@ body {
 .bg-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 28, 36, 0.20);
+  background: rgba(0, 28, 36, 0.62);
   z-index: -1;
   pointer-events: none;
 }
@@ -317,7 +318,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 0;
 }
 
@@ -371,16 +372,6 @@ body {
   background-color: var(--tile-color);
   color: #ffffff;
   font-weight: 600;
-}
-
-.goal-callout {
-  background-color: rgba(0, 0, 0, 0.25);
-  border-left: 3px solid var(--tile-color);
-  border-radius: 0 4px 4px 0;
-  padding: 7px 10px;
-  font-size: clamp(0.78rem, 0.82vw, 0.88rem);
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.9);
 }
 
 /* // Carousel Viewer */
