@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sancho Angelo S. Lucas | Personal Profile</title>
-  <link rel="stylesheet" href="css/binbows.css?version=1.2">
+  <link rel="stylesheet" href="css/binbows.css?version=1.3">
 </head>
 <body>
 
@@ -18,12 +18,9 @@
   <header class="site-header">
     <div class="header-left">
       <h1>Sancho's Personal Website</h1>
-
-      <div class="music-widget" aria-label="Background Music Player">
-        <button class="music-btn" id="musicToggleBtn" aria-label="Play or pause music">&#9654;</button>
-        <span class="music-track-title" id="musicTrackTitle">Paused — Click to Play</span>
-        <audio id="bgAudio" src="./audio/bgmusic.mp3" loop preload="metadata"></audio>
-      </div>
+      <audio class="bg-audio" controls loop preload="metadata">
+        <source src="./audios/bgmusic.mp3" type="audio/mpeg">
+      </audio>
     </div>
 
     <span class="subtitle">Start // Personal Profile</span>
@@ -150,6 +147,6 @@
     <p id="lightboxCaption"></p>
   </div>
 
-  <script src="js/overall.js?version=1.2"></script>
+  <script src="js/overall.js?version=1.3"></script>
 </body>
 </html>

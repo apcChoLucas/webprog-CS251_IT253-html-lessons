@@ -1,33 +1,3 @@
-// Music Player
-const trackTitle = "Background Music";
-
-const bgAudio = document.getElementById("bgAudio");
-const musicWidget = document.querySelector(".music-widget");
-const musicToggleBtn = document.getElementById("musicToggleBtn");
-const musicTrackTitle = document.getElementById("musicTrackTitle");
-
-let isPlaying = false;
-musicTrackTitle.textContent = `Paused: ${trackTitle}`;
-
-musicToggleBtn.addEventListener("click", () => {
-  if (isPlaying) {
-    bgAudio.pause();
-    isPlaying = false;
-    musicToggleBtn.innerHTML = "&#9654;";
-    musicWidget.classList.remove("playing");
-    musicTrackTitle.textContent = `Paused: ${trackTitle}`;
-  } else {
-    bgAudio.play().then(() => {
-      isPlaying = true;
-      musicToggleBtn.innerHTML = "&#10074;&#10074;";
-      musicWidget.classList.add("playing");
-      musicTrackTitle.textContent = `Playing: ${trackTitle}`;
-    }).catch(() => {
-      musicTrackTitle.textContent = "Audio file not found";
-    });
-  }
-});
-
 // Education and Courses Portion
 const educationData = [
   {
