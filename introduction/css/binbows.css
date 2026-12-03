@@ -33,7 +33,7 @@ body {
 .bg-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 28, 36, 0.62);
+  background: rgba(0, 28, 36, 0.20);
   z-index: -1;
   pointer-events: none;
 }
