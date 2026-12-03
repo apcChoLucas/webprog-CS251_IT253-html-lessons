@@ -1,3 +1,60 @@
+/* === EDUCATION & COURSE CAROUSEL === */
+const educationData = [
+  {
+    level: "College",
+    img: "./images/College.jpg", // Replace with your college logo/photo filename
+    alt: "College Logo",
+    title: "BS Information Technology",
+    years: "2025 – Present",
+    line1: "Currently pursuing a Bachelor of Science in Information Technology.",
+    line2: "Focusing on programming, networking, and database systems."
+  },
+  {
+    level: "High School (JHS – SHS)",
+    img: "./images/CMSHS.jpg",
+    alt: "CMSHS Logo",
+    title: "City of Mandaluyong Science High School",
+    years: "2019 – 2025",
+    line1: "Graduated With High Honors",
+    line2: "Various achievements in Mathematics, Science, and Research."
+  }
+];
+
+let currentEduIndex = 0;
+
+const eduLevel = document.getElementById("eduLevel");
+const eduImg = document.getElementById("eduImg");
+const eduTitle = document.getElementById("eduTitle");
+const eduYears = document.getElementById("eduYears");
+const eduLine1 = document.getElementById("eduLine1");
+const eduLine2 = document.getElementById("eduLine2");
+const eduCounter = document.getElementById("eduCounter");
+const eduPrevBtn = document.getElementById("eduPrevBtn");
+const eduNextBtn = document.getElementById("eduNextBtn");
+
+function updateEducation() {
+  const item = educationData[currentEduIndex];
+  eduLevel.textContent = item.level;
+  eduImg.src = item.img;
+  eduImg.alt = item.alt;
+  eduTitle.textContent = item.title;
+  eduYears.textContent = item.years;
+  eduLine1.textContent = item.line1;
+  eduLine2.textContent = item.line2;
+  eduCounter.textContent = `${currentEduIndex + 1}/${educationData.length}`;
+}
+
+eduPrevBtn.addEventListener("click", () => {
+  currentEduIndex = (currentEduIndex - 1 + educationData.length) % educationData.length;
+  updateEducation();
+});
+
+eduNextBtn.addEventListener("click", () => {
+  currentEduIndex = (currentEduIndex + 1) % educationData.length;
+  updateEducation();
+});
+
+/* === HOBBIES & INTERESTS GALLERY CAROUSEL === */
 const galleryData = {
   Games: [
     { src: "./images/CODM1.jpg", caption: "Call of Duty: Mobile" },
@@ -67,5 +124,6 @@ nextBtn.addEventListener("click", () => {
   updateGallery();
 });
 
-// Initialize gallery on load
+// Initialize both sections on load
+updateEducation();
 updateGallery();

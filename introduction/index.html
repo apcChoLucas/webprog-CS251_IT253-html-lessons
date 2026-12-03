@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="css/binbows.css?version=0.3">
 </head>
 <body>
-  <script src="js/overall.js"></script>
 
   <header class="site-header">
     <h1>Sancho's Personal Website</h1>
@@ -32,19 +31,27 @@
       </div>
     </section>
 
-    <!-- 2. EDUCATION & COURSE (Top Right) -->
+    <!-- 2. EDUCATION & COURSE (Top Right - Arrow Navigated) -->
     <section class="tile tile-education" style="--tile-color: #2D89EF;">
-      <div class="tile-header">
+      <div class="tile-header edu-header-bar">
         <h2>Education &amp; Course</h2>
+        <span class="edu-counter" id="eduCounter">1/2</span>
       </div>
-      <div class="tile-body edu-layout">
-        <img src="./images/CMSHS.jpg" alt="CMSHS" class="edu-img">
-        <div class="edu-text">
-          <p class="course-title">BS Information Technology</p>
-          <p><strong>2019 - 2025 (JHS–SHS)</strong></p>
-          <p>Graduated <em>With High Honors</em></p>
-          <p>Various achievements in Mathematics, Science, and Research.</p>
+      <div class="tile-body edu-carousel-wrapper">
+        <button class="edu-nav-btn" id="eduPrevBtn" aria-label="Previous education">&#10094;</button>
+        
+        <div class="edu-layout">
+          <img src="./images/College.jpg" alt="Education Logo" class="edu-img" id="eduImg">
+          <div class="edu-text">
+            <span class="edu-level-badge" id="eduLevel">College</span>
+            <p class="course-title" id="eduTitle">BS Information Technology</p>
+            <p><strong id="eduYears">2025 – Present</strong></p>
+            <p id="eduLine1">Currently pursuing a Bachelor of Science in Information Technology.</p>
+            <p id="eduLine2">Focusing on programming, networking, and database systems.</p>
+          </div>
         </div>
+
+        <button class="edu-nav-btn" id="eduNextBtn" aria-label="Next education">&#10095;</button>
       </div>
     </section>
 
@@ -70,7 +77,7 @@
       </div>
     </section>
 
-    <!-- 5. HOBBIES & INTERESTS (Bottom Right - Large Interactive Tile) -->
+    <!-- 5. HOBBIES & INTERESTS (Bottom Right - Interactive Tile) -->
     <section class="tile tile-hobbies" style="--tile-color: #00A300;">
       <div class="hobbies-content">
         <span class="tag-badge">Me touching grass &amp; screens</span>
@@ -91,7 +98,7 @@
         </div>
       </div>
 
-      <!-- Image Carousel Viewer (Image 3 Style) -->
+      <!-- Image Carousel Viewer -->
       <div class="hobbies-viewer">
         <div class="carousel-frame">
           <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Previous image">&#10094;</button>
@@ -105,5 +112,6 @@
 
   </main>
 
+  <script src="js/overall.js"></script>
 </body>
 </html>
