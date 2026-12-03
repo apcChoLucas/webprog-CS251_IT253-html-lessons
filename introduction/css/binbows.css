@@ -226,6 +226,7 @@ body {
   border: 1px solid var(--tile-color);
   border-radius: 4px;
   flex-shrink: 0;
+  cursor: zoom-in;
 }
 
 .course-title {
@@ -234,7 +235,7 @@ body {
   color: #8bc4ff !important;
 }
 
-/* === GOALS SUB-LAYOUT (MATCHING IMAGE 1) === */
+/* === GOALS SUB-LAYOUT === */
 .goals-header h2 {
   text-align: center;
 }
@@ -376,6 +377,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: zoom-in;
 }
 
 .carousel-frame img {
@@ -383,11 +385,10 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
-  cursor: zoom-in;
   transition: transform 0.2s ease;
 }
 
-.carousel-frame img:hover {
+.carousel-frame:hover img {
   transform: scale(1.02);
 }
 
@@ -437,74 +438,47 @@ body {
   color: #7dff7d;
 }
 
-/* === FULL-SCREEN LIGHTBOX MODAL === */
-.lightbox-modal {
+/* === SIMPLE LIGHTBOX OVERLAY === */
+.simple-lightbox {
+  display: none;
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 18, 24, 0.9);
-  backdrop-filter: blur(4px);
-  display: none;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 9999;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  z-index: 999;
+  cursor: zoom-out;
 }
 
-.lightbox-modal.open {
+.simple-lightbox.open {
   display: flex;
 }
 
-.lightbox-content {
-  position: relative;
+.simple-lightbox img {
   max-width: 90vw;
-  max-height: 90vh;
-  background-color: #002b36;
-  border: 2px solid #00A300;
-  border-radius: 6px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
-}
-
-.lightbox-content img {
-  max-width: 85vw;
-  max-height: 76vh;
-  width: auto;
-  height: auto;
+  max-height: 82vh;
   object-fit: contain;
-  border-radius: 4px;
-  display: block;
+  border-radius: 6px;
+  cursor: default;
 }
 
-.lightbox-content p {
+.simple-lightbox p {
+  margin-top: 12px;
   font-size: 1rem;
   color: #ffffff;
   text-align: center;
 }
 
-.lightbox-close {
-  position: absolute;
-  top: -14px;
-  right: -14px;
-  width: 34px;
-  height: 34px;
-  border-radius: 4px;
-  border: 2px solid #ffffff;
-  background-color: #DA532C;
+.simple-lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 26px;
+  font-size: 2.2rem;
   color: #ffffff;
-  font-size: 1.3rem;
-  line-height: 1;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lightbox-close:hover {
-  background-color: #b83b18;
+  line-height: 1;
 }
 
 /* === TABLET & SMALL LAPTOP BREAKPOINT (<= 1100px) === */

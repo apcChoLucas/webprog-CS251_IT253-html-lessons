@@ -118,44 +118,41 @@ navPills.forEach((pill) => {
   });
 });
 
-prevBtn.addEventListener("click", () => {
+prevBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
   const items = galleryData[currentCategory];
   currentIndex = (currentIndex - 1 + items.length) % items.length;
   updateGallery();
 });
 
-nextBtn.addEventListener("click", () => {
+nextBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
   const items = galleryData[currentCategory];
   currentIndex = (currentIndex + 1) % items.length;
   updateGallery();
 });
 
-/* === FULL-SCREEN LIGHTBOX MODAL === */
+/* === SIMPLE LIGHTBOX === */
 const lightboxModal = document.getElementById("lightboxModal");
 const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCaption = document.getElementById("lightboxCaption");
 const lightboxClose = document.getElementById("lightboxClose");
 
-function openLightbox(src, captionText) {
+function openLightbox(src, caption) {
   lightboxImg.src = src;
-  lightboxImg.alt = captionText;
-  lightboxCaption.textContent = captionText;
+  lightboxCaption.textContent = caption;
   lightboxModal.classList.add("open");
-  lightboxModal.setAttribute("aria-hidden", "false");
 }
 
 function closeLightbox() {
   lightboxModal.classList.remove("open");
-  lightboxModal.setAttribute("aria-hidden", "true");
 }
 
-// Click carousel image to enlarge
-carouselImage.addEventListener("click", () => {
+document.querySelector(".carousel-frame").addEventListener("click", () => {
   const currentItem = galleryData[currentCategory][currentIndex];
   openLightbox(currentItem.src, currentItem.caption);
 });
 
-// Also allow clicking the Education & Course image to enlarge
 eduImg.addEventListener("click", () => {
   const currentEdu = educationData[currentEduIndex];
   openLightbox(currentEdu.img, `${currentEdu.title} (${currentEdu.years})`);
@@ -163,20 +160,16 @@ eduImg.addEventListener("click", () => {
 
 lightboxClose.addEventListener("click", closeLightbox);
 
-// Close when clicking the dark backdrop outside the modal box
 lightboxModal.addEventListener("click", (e) => {
-  if (e.target === lightboxModal) {
+  if (e.target !== lightboxImg) {
     closeLightbox();
   }
 });
 
-// Close when pressing the Escape key
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && lightboxModal.classList.contains("open")) {
-    closeLightbox();
-  }
+  if (e.key === "Escape") closeLightbox();
 });
 
-// Initialize both sections on load
+// Initialize both sections
 updateEducation();
 updateGallery();
