@@ -1,4 +1,34 @@
-/* === EDUCATION & COURSE CAROUSEL === */
+// Music Player
+const trackTitle = "Background Music";
+
+const bgAudio = document.getElementById("bgAudio");
+const musicWidget = document.querySelector(".music-widget");
+const musicToggleBtn = document.getElementById("musicToggleBtn");
+const musicTrackTitle = document.getElementById("musicTrackTitle");
+
+let isPlaying = false;
+musicTrackTitle.textContent = `Paused: ${trackTitle}`;
+
+musicToggleBtn.addEventListener("click", () => {
+  if (isPlaying) {
+    bgAudio.pause();
+    isPlaying = false;
+    musicToggleBtn.innerHTML = "&#9654;";
+    musicWidget.classList.remove("playing");
+    musicTrackTitle.textContent = `Paused: ${trackTitle}`;
+  } else {
+    bgAudio.play().then(() => {
+      isPlaying = true;
+      musicToggleBtn.innerHTML = "&#10074;&#10074;";
+      musicWidget.classList.add("playing");
+      musicTrackTitle.textContent = `Playing: ${trackTitle}`;
+    }).catch(() => {
+      musicTrackTitle.textContent = "Audio file not found";
+    });
+  }
+});
+
+// Education and Courses Portion
 const educationData = [
   {
     level: "College",
@@ -54,7 +84,7 @@ eduNextBtn.addEventListener("click", () => {
   updateEducation();
 });
 
-/* === HOBBIES & INTERESTS GALLERY CAROUSEL === */
+// Hobbies and Interests Portion
 const galleryData = {
   Games: [
     { src: "./images/CODM1.jpg", caption: "Former Call of Duty: Mobile MP (SND) and BR (Solo) Player" },
@@ -132,7 +162,7 @@ nextBtn.addEventListener("click", (e) => {
   updateGallery();
 });
 
-/* === SIMPLE LIGHTBOX === */
+// Image Lightbox
 const lightboxModal = document.getElementById("lightboxModal");
 const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCaption = document.getElementById("lightboxCaption");
@@ -170,6 +200,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeLightbox();
 });
 
-// Initialize both sections
+// Initialize
 updateEducation();
 updateGallery();

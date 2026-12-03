@@ -4,18 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sancho Angelo S. Lucas | Personal Profile</title>
-  <link rel="stylesheet" href="css/binbows.css?version=0.8">
+  <link rel="stylesheet" href="css/binbows.css?version=1.2">
 </head>
 <body>
 
+  <!-- // Background Video -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="./videos/mybg.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+
+  <!-- // Header & Music Player -->
   <header class="site-header">
-    <h1>Sancho's Personal Website</h1>
+    <div class="header-left">
+      <h1>Sancho's Personal Website</h1>
+
+      <div class="music-widget" aria-label="Background Music Player">
+        <button class="music-btn" id="musicToggleBtn" aria-label="Play or pause music">&#9654;</button>
+        <span class="music-track-title" id="musicTrackTitle">Paused — Click to Play</span>
+        <audio id="bgAudio" src="./audio/bgmusic.mp3" loop preload="metadata"></audio>
+      </div>
+    </div>
+
     <span class="subtitle">Start // Personal Profile</span>
   </header>
 
   <main class="metro-grid">
     
-    <!-- 1. ABOUT ME -->
+    <!-- // About Me Portion -->
     <section class="tile tile-about" style="--tile-color: #00ABA9;">
       <div class="tile-header">
         <h2>About Me</h2>
@@ -46,7 +62,7 @@
       </div>
     </section>
 
-    <!-- 2. EDUCATION & COURSE -->
+    <!-- // Education and Courses Portion -->
     <section class="tile tile-education" style="--tile-color: #2D89EF;">
       <div class="tile-header edu-header-bar">
         <h2>Education &amp; Course</h2>
@@ -70,7 +86,7 @@
       </div>
     </section>
 
-    <!-- 3. IT EXPERIENCE -->
+    <!-- // IT Experience Portion -->
     <section class="tile tile-experience" style="--tile-color: #DA532C;">
       <div class="tile-header">
         <h2>IT Experience</h2>
@@ -81,7 +97,7 @@
       </div>
     </section>
 
-    <!-- 4. GOALS IN LIFE -->
+    <!-- // Goals in Life Portion -->
     <section class="tile tile-goals" style="--tile-color: #603CBA;">
       <div class="tile-header goals-header">
         <h2>Goals in Life</h2>
@@ -94,7 +110,7 @@
       </div>
     </section>
 
-    <!-- 5. HOBBIES & INTERESTS -->
+    <!-- // Hobbies and Interests Portion -->
     <section class="tile tile-hobbies" style="--tile-color: #00A300;">
       <div class="hobbies-content">
         <span class="tag-badge">The things I enjoy doing &amp; engaging</span>
@@ -127,13 +143,13 @@
 
   </main>
 
-  <!-- SIMPLE FULL-SCREEN IMAGE OVERLAY -->
+  <!-- // Image Lightbox -->
   <div class="simple-lightbox" id="lightboxModal">
     <span class="simple-lightbox-close" id="lightboxClose">&times;</span>
     <img id="lightboxImg" src="" alt="Enlarged Image">
     <p id="lightboxCaption"></p>
   </div>
 
-  <script src="js/overall.js?version=0.8"></script>
+  <script src="js/overall.js?version=1.2"></script>
 </body>
 </html>
