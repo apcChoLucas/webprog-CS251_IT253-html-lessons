@@ -4,7 +4,7 @@ const educationData = [
     level: "College",
     img: "./images/APC.jpeg",
     alt: "APC Logo",
-    title: "BS Information Technology",
+    title: "Asia Pacific College",
     years: "2025 – Present",
     line1: "Pursuing a Bachelor of Science in Information Technology.",
     line2: "Currently in 2nd year level."
@@ -15,7 +15,7 @@ const educationData = [
     alt: "CMSHS Logo",
     title: "City of Mandaluyong Science High School",
     years: "2019 – 2025",
-    line1: "Graduated With High Honors",
+    line1: "Graduated With High Honors in STEM Strand",
     line2: "Various achievements in Mathematics, Science, and Research."
   }
 ];
