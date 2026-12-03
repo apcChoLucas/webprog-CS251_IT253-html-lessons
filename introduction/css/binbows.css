@@ -5,15 +5,18 @@
   padding: 0;
 }
 
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: #003643;
   background-image: radial-gradient(circle at 20% 20%, #004d5e 0%, #002833 100%);
   color: #ffffff;
-  /* Lock exact viewport height on desktop so it never scrolls */
-  height: 100dvh;
-  overflow: hidden;
-  padding: clamp(12px, 1.8vh, 28px) clamp(14px, 2.2vw, 36px);
+  height: 100vh;
+  padding: 16px 28px;
   display: flex;
   flex-direction: column;
 }
@@ -22,7 +25,7 @@ body {
 .site-header {
   width: 100%;
   max-width: 1800px;
-  margin: 0 auto clamp(8px, 1.2vh, 18px) auto;
+  margin: 0 auto 12px auto;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -32,7 +35,7 @@ body {
 }
 
 .site-header h1 {
-  font-size: clamp(1.5rem, 2.2vw, 2.4rem);
+  font-size: clamp(1.45rem, 2.1vw, 2.3rem);
   font-weight: 300;
   letter-spacing: -0.5px;
 }
@@ -49,12 +52,12 @@ body {
   max-width: 1800px;
   margin: 0 auto;
   flex: 1;
-  min-height: 0; /* Critical: prevents grid rows from overflowing 100dvh */
+  min-height: 0;
   display: grid;
-  gap: clamp(10px, 1.1vw, 16px);
+  gap: 12px;
   grid-template-columns: repeat(12, 1fr);
-  /* Balanced row fractions that fit cleanly inside 100dvh */
-  grid-template-rows: minmax(0, 0.9fr) minmax(0, auto) minmax(0, 1fr);
+  /* Top two rows hug their content; bottom row fills the exact remaining screen height */
+  grid-template-rows: auto auto minmax(0, 1fr);
   grid-template-areas:
     "about about about about about about about edu edu edu edu edu"
     "exp   exp   exp   exp   exp   hobbies hobbies hobbies hobbies hobbies hobbies hobbies"
@@ -73,7 +76,7 @@ body {
   border: 2px solid var(--tile-color);
   border-radius: 6px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  padding: clamp(12px, 1.3vh, 22px) clamp(14px, 1.5vw, 24px);
+  padding: 14px 18px;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -88,12 +91,12 @@ body {
 }
 
 .tile-header h2 {
-  font-size: clamp(1.1rem, 1.3vw, 1.45rem);
+  font-size: clamp(1.05rem, 1.25vw, 1.4rem);
   font-weight: 400;
-  margin-bottom: clamp(6px, 0.9vh, 12px);
+  margin-bottom: 8px;
   color: #ffffff;
   border-bottom: 1px solid color-mix(in srgb, var(--tile-color) 55%, transparent);
-  padding-bottom: 5px;
+  padding-bottom: 4px;
 }
 
 .tile-body {
@@ -105,15 +108,15 @@ body {
 }
 
 .tile-body p {
-  font-size: clamp(0.84rem, 0.9vw, 1rem);
-  line-height: 1.42;
+  font-size: clamp(0.82rem, 0.88vw, 0.96rem);
+  line-height: 1.4;
   color: rgba(255, 255, 255, 0.92);
   margin-bottom: 4px;
 }
 
 /* === ABOUT ME DETAILS === */
 .name-highlight {
-  font-size: clamp(1rem, 1.15vw, 1.25rem) !important;
+  font-size: clamp(0.98rem, 1.1vw, 1.2rem) !important;
   font-weight: 600;
   color: #7ee8e6 !important;
 }
@@ -121,8 +124,8 @@ body {
 .info-list {
   list-style: none;
   display: grid;
-  gap: clamp(4px, 0.6vh, 7px);
-  font-size: clamp(0.83rem, 0.9vw, 0.98rem);
+  gap: 4px;
+  font-size: clamp(0.82rem, 0.88vw, 0.95rem);
 }
 
 .info-list li strong {
@@ -135,8 +138,8 @@ body {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid color-mix(in srgb, var(--tile-color) 55%, transparent);
-  margin-bottom: clamp(6px, 0.9vh, 12px);
-  padding-bottom: 5px;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
 }
 
 .edu-header-bar h2 {
@@ -146,7 +149,7 @@ body {
 }
 
 .edu-counter {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: #8bc4ff;
   font-weight: 600;
 }
@@ -163,9 +166,9 @@ body {
   color: #ffffff;
   border: 1px solid color-mix(in srgb, var(--tile-color) 70%, white);
   border-radius: 4px;
-  width: 30px;
-  height: 42px;
-  font-size: 1.05rem;
+  width: 28px;
+  height: 40px;
+  font-size: 1rem;
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.15s ease;
@@ -179,26 +182,26 @@ body {
   display: flex;
   flex: 1;
   min-width: 0;
-  gap: 14px;
+  gap: 12px;
   align-items: center;
 }
 
 .edu-level-badge {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  padding: 2px 8px;
+  padding: 2px 7px;
   background-color: var(--tile-color);
   border-radius: 3px;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .edu-img,
 .goal-img {
-  width: clamp(82px, 6.8vw, 118px);
-  height: clamp(82px, 6.8vw, 118px);
+  width: clamp(76px, 6.2vw, 108px);
+  height: clamp(76px, 6.2vw, 108px);
   object-fit: cover;
   border: 1px solid var(--tile-color);
   border-radius: 4px;
@@ -206,7 +209,7 @@ body {
 }
 
 .course-title {
-  font-size: clamp(0.95rem, 1.08vw, 1.18rem) !important;
+  font-size: clamp(0.92rem, 1.04vw, 1.14rem) !important;
   font-weight: 600;
   color: #8bc4ff !important;
 }
@@ -214,7 +217,7 @@ body {
 /* === GOALS SUB-LAYOUT === */
 .goals-layout {
   flex-direction: row !important;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
   justify-content: flex-start;
 }
@@ -223,47 +226,46 @@ body {
 .tile-hobbies {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
-  gap: clamp(14px, 1.6vw, 24px);
-  align-items: center;
+  gap: 18px;
+  align-items: stretch;
 }
 
 .hobbies-content {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(8px, 1vh, 12px);
+  gap: 8px;
   min-height: 0;
 }
 
 .tag-badge {
   display: inline-block;
   width: fit-content;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  padding: 3px 9px;
+  padding: 3px 8px;
   background-color: var(--tile-color);
   border-radius: 4px;
   color: #ffffff;
 }
 
 .hobbies-content h2 {
-  font-size: clamp(1.25rem, 1.55vw, 1.75rem);
+  font-size: clamp(1.2rem, 1.45vw, 1.65rem);
   font-weight: 400;
 }
 
 .hobbies-desc {
-  font-size: clamp(0.82rem, 0.88vw, 0.96rem);
-  line-height: 1.45;
+  font-size: clamp(0.8rem, 0.85vw, 0.92rem);
+  line-height: 1.4;
   color: rgba(255, 255, 255, 0.88);
 }
 
 .category-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 2px 0;
+  gap: 6px;
 }
 
 .nav-pill {
@@ -271,9 +273,9 @@ body {
   color: #ffffff;
   border: 1.5px solid var(--tile-color);
   border-radius: 4px;
-  padding: 5px 14px;
+  padding: 4px 12px;
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -292,9 +294,9 @@ body {
   background-color: rgba(0, 0, 0, 0.25);
   border-left: 3px solid var(--tile-color);
   border-radius: 0 4px 4px 0;
-  padding: 8px 11px;
-  font-size: clamp(0.8rem, 0.84vw, 0.9rem);
-  line-height: 1.38;
+  padding: 7px 10px;
+  font-size: clamp(0.78rem, 0.82vw, 0.88rem);
+  line-height: 1.35;
   color: rgba(255, 255, 255, 0.9);
 }
 
@@ -339,9 +341,9 @@ body {
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 4px;
-  width: 34px;
-  height: 44px;
-  font-size: 1.15rem;
+  width: 32px;
+  height: 42px;
+  font-size: 1.1rem;
   cursor: pointer;
   z-index: 2;
   transition: background-color 0.15s ease;
@@ -360,13 +362,13 @@ body {
   left: 0;
   right: 0;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
-  padding: 14px 12px 6px 12px;
-  font-size: 0.85rem;
+  padding: 12px 10px 5px 10px;
+  font-size: 0.82rem;
   text-align: center;
 }
 
 .showing-label {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.85);
   flex-shrink: 0;
 }
@@ -378,9 +380,9 @@ body {
 
 /* === TABLET & SMALL LAPTOP BREAKPOINT (<= 1100px: Allow scrolling so stacked cards fit) === */
 @media (max-width: 1100px) {
-  body {
+  html, body {
     height: auto;
-    min-height: 100dvh;
+    min-height: 100vh;
     overflow-y: auto;
   }
 
