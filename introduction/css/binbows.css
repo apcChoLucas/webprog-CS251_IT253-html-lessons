@@ -56,7 +56,6 @@ body {
   display: grid;
   gap: 12px;
   grid-template-columns: repeat(12, 1fr);
-  /* Top two rows hug their content; bottom row fills the exact remaining screen height */
   grid-template-rows: auto auto minmax(0, 1fr);
   grid-template-areas:
     "about about about about about about about edu edu edu edu edu"
@@ -114,21 +113,43 @@ body {
   margin-bottom: 4px;
 }
 
-/* === ABOUT ME DETAILS === */
-.name-highlight {
-  font-size: clamp(0.98rem, 1.1vw, 1.2rem) !important;
-  font-weight: 600;
-  color: #7ee8e6 !important;
+/* === ABOUT ME 3-PAIR HORIZONTAL LAYOUT === */
+.about-trio {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 1.4vw, 22px);
 }
 
-.info-list {
-  list-style: none;
-  display: grid;
-  gap: 4px;
-  font-size: clamp(0.82rem, 0.88vw, 0.95rem);
+.about-item {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  flex: 1;
+  min-width: 0;
 }
 
-.info-list li strong {
+.about-square-img {
+  width: clamp(78px, 6.8vw, 118px);
+  height: clamp(78px, 6.8vw, 118px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 2px solid var(--tile-color);
+  border-radius: 4px;
+  background-color: #001b22;
+  flex-shrink: 0;
+}
+
+.about-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  font-size: clamp(0.88rem, 0.98vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.35;
   color: #ffffff;
 }
 
@@ -378,7 +399,7 @@ body {
   color: #7dff7d;
 }
 
-/* === TABLET & SMALL LAPTOP BREAKPOINT (<= 1100px: Allow scrolling so stacked cards fit) === */
+/* === TABLET & SMALL LAPTOP BREAKPOINT (<= 1100px) === */
 @media (max-width: 1100px) {
   html, body {
     height: auto;
@@ -390,8 +411,9 @@ body {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
     grid-template-areas:
-      "about   edu"
-      "exp     goals"
+      "about   about"
+      "edu     exp"
+      "goals   goals"
       "hobbies hobbies";
   }
 
@@ -414,6 +436,16 @@ body {
       "exp"
       "goals"
       "hobbies";
+  }
+
+  .about-trio {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+
+  .about-label {
+    align-items: flex-start;
+    text-align: left;
   }
 
   .tile-hobbies {
