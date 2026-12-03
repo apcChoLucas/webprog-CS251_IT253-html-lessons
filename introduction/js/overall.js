@@ -2,12 +2,12 @@
 const educationData = [
   {
     level: "College",
-    img: "./images/College.jpg", // Replace with your college logo/photo filename
-    alt: "College Logo",
+    img: "./images/APC.jpeg",
+    alt: "APC Logo",
     title: "BS Information Technology",
     years: "2025 – Present",
-    line1: "Currently pursuing a Bachelor of Science in Information Technology.",
-    line2: "Focusing on programming, networking, and database systems."
+    line1: "Pursuing a Bachelor of Science in Information Technology.",
+    line2: "Currently in 2nd year level."
   },
   {
     level: "High School (JHS – SHS)",
@@ -57,25 +57,31 @@ eduNextBtn.addEventListener("click", () => {
 /* === HOBBIES & INTERESTS GALLERY CAROUSEL === */
 const galleryData = {
   Games: [
-    { src: "./images/CODM1.jpg", caption: "Call of Duty: Mobile" },
-    { src: "./images/PUBG1.jpg", caption: "PUBG Mobile" },
-    { src: "./images/SM1.jpg", caption: "Sausage Man" },
+    { src: "./images/CODM1.jpg", caption: "Former Call of Duty: Mobile MP (SND) and BR (Solo) Player" },
+    { src: "./images/PUBG1.jpg", caption: "Former PUBG Mobile Amateur Scrimmages Clan Player" },
+    { src: "./images/SM1.jpg", caption: "Former Sausage Man Amateur Scrimmages Clan Player" },
     { src: "./images/PU1.jpg", caption: "Pokémon Unite" },
-    { src: "./images/ML1.jpg", caption: "Mobile Legends: Bang Bang" }
+    { src: "./images/ML1.jpg", caption: "Mobile Legends: Bang Bang Early Season Mythical Immortal" }
+    { src: "./images/PTCG.jpg", caption: "Pokémon TCG Collection" },
+    { src: "./images/HSR1.jpg", caption: "Honkai: Star Rail Divergent Universe Highest Rank" },
+    { src: "./images/HSR2.jpg", caption: "Honkai: Star Rail Currency Wars Highest Rank" },
+    { src: "./images/MLA1.jpg", caption: "Former Mobile Legends: Adventure Server Leaderboards Player" }
   ],
   Tinker: [
-    { src: "./images/2ds.jpg", caption: "Nintendo 2DS Hardware Modding" },
-    { src: "./images/Calc.jpg", caption: "Scientific Calculator Tinkering" },
-    { src: "./images/Dell.jpg", caption: "Dell Laptop Setup" },
-    { src: "./images/Lenovo.jpg", caption: "Lenovo Hardware Maintenance" },
-    { src: "./images/MDell.jpg", caption: "Dell Internals & Upgrades" },
-    { src: "./images/MLenovo.jpg", caption: "Lenovo System Tinkering" }
+    { src: "./images/2ds.jpg", caption: "Nintendo 2DS Hardware Tinkering" },
+    { src: "./images/Calc.jpg", caption: "Casio Classwiz Tinkering" },
+    { src: "./images/Dell.jpg", caption: "Old Dell Laptop Tinkering" },
+    { src: "./images/Lenovo.jpg", caption: "Lenovo Legion Tinkering" },
+    { src: "./images/MDell.jpg", caption: "My Dell Laptop Tinkering" },
+    { src: "./images/MLenovo.jpg", caption: "My Lenovo Laptop Tinkering" }
   ],
   Likes: [
-    { src: "./images/PTCG.jpg", caption: "Pokémon TCG Collection" },
-    { src: "./images/HSR1.jpg", caption: "Honkai: Star Rail" },
-    { src: "./images/HSR2.jpg", caption: "Honkai: Star Rail Exploration" },
-    { src: "./images/MLA1.jpg", caption: "Mobile Legends: Adventure" }
+    { src: "./images/Table.jpg", caption: "Organizing and Inventory Keeping" },
+    { src: "./images/Anime.jpeg", caption: "Anime (Currently shown: One Punch Man" },
+    { src: "./images/Manga.jpg", caption: "Manga (Currently shown: Death Note" },
+    { src: "./images/Visual Novels.jpg", caption: "Visual Novels (Currently shown: White Album 2)" },
+    { src: "./images/Games.jpg", caption: "Games (Currently shown: Tekken 8)" },
+    { src: "./images/Music.jpg", caption: "Music (Currently shown: Kazusa Touma WA2 Soundtrack)" }
   ]
 };
 
