@@ -61,7 +61,7 @@ const galleryData = {
     { src: "./images/PUBG1.jpg", caption: "Former PUBG Mobile Amateur Scrimmages Clan Player" },
     { src: "./images/SM1.jpg", caption: "Former Sausage Man Amateur Scrimmages Clan Player" },
     { src: "./images/PU1.jpg", caption: "Pokémon Unite" },
-    { src: "./images/ML1.jpg", caption: "Mobile Legends: Bang Bang Early Season Mythical Immortal" }
+    { src: "./images/ML1.jpg", caption: "Mobile Legends: Bang Bang Early Season Mythical Immortal" },
     { src: "./images/PTCG.jpg", caption: "Pokémon TCG Collection" },
     { src: "./images/HSR1.jpg", caption: "Honkai: Star Rail Divergent Universe Highest Rank" },
     { src: "./images/HSR2.jpg", caption: "Honkai: Star Rail Currency Wars Highest Rank" },
@@ -77,8 +77,8 @@ const galleryData = {
   ],
   Likes: [
     { src: "./images/Table.jpg", caption: "Organizing and Inventory Keeping" },
-    { src: "./images/Anime.jpeg", caption: "Anime (Currently shown: One Punch Man" },
-    { src: "./images/Manga.jpg", caption: "Manga (Currently shown: Death Note" },
+    { src: "./images/Anime.jpeg", caption: "Anime (Currently shown: One Punch Man)" },
+    { src: "./images/Manga.jpg", caption: "Manga (Currently shown: Death Note)" },
     { src: "./images/Visual Novels.jpg", caption: "Visual Novels (Currently shown: White Album 2)" },
     { src: "./images/Games.jpg", caption: "Games (Currently shown: Tekken 8)" },
     { src: "./images/Music.jpg", caption: "Music (Currently shown: Kazusa Touma WA2 Soundtrack)" }
