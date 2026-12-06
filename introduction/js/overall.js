@@ -56,36 +56,42 @@ eduNextBtn.addEventListener("click", () => {
 
 // Hobbies and Interests Portion
 const galleryData = {
-  Games: [
+  Gallery: [
+    { src: "./images/Acheron.png", caption: "Acheron" },
+    { src: "./images/DHIL.png", caption: "Dan Heng Imbibitor Lunae" },
+    { src: "./images/JYuan.png", caption: "Jing Yuan" },
+    { src: "./images/Kazusa.jpg", caption: "Kazusa" }
+  ],
+  Likes: [
+    { src: "./images/Games.jpg", caption: "Games (Currently shown: Tekken 8)" },
+    { src: "./images/Anime.jpeg", caption: "Anime (Currently shown: One Punch Man)" },
+    { src: "./images/Manga.jpg", caption: "Manga (Currently shown: Death Note)" },
+    { src: "./images/Visual Novels.jpg", caption: "Visual Novels (Currently shown: White Album 2)" },
+    { src: "./images/Music.jpg", caption: "Music (Currently shown: Kazusa Touma WA2 Soundtrack)" },
+    { src: "./images/Table.jpg", caption: "Organizing and Inventory Keeping" }
+  ],
+  Tinker: [
+    { src: "./images/MLenovo.jpg", caption: "My Lenovo Laptop Tinkering" },
+    { src: "./images/Dell.jpg", caption: "Old Dell Laptop Tinkering" },
+    { src: "./images/Lenovo.jpg", caption: "Lenovo Legion Tinkering" },
+    { src: "./images/MDell.jpg", caption: "My Dell Laptop Tinkering" },
+    { src: "./images/2ds.jpg", caption: "Nintendo 2DS Hardware Tinkering" },
+    { src: "./images/Calc.jpg", caption: "Casio Classwiz Tinkering" }
+  ],
+  "Game Achievements": [
+    { src: "./images/ML1.jpg", caption: "Mobile Legends: Bang Bang Early Season Mythical Immortal" },
     { src: "./images/CODM1.jpg", caption: "Former Call of Duty: Mobile MP (SND) and BR (Solo) Player" },
     { src: "./images/PUBG1.jpg", caption: "Former PUBG Mobile Amateur Scrimmages Clan Player" },
     { src: "./images/SM1.jpg", caption: "Former Sausage Man Amateur Scrimmages Clan Player" },
     { src: "./images/PU1.jpg", caption: "Pokémon Unite" },
-    { src: "./images/ML1.jpg", caption: "Mobile Legends: Bang Bang Early Season Mythical Immortal" },
     { src: "./images/PTCG.jpg", caption: "Pokémon TCG Collection" },
     { src: "./images/HSR1.jpg", caption: "Honkai: Star Rail Divergent Universe Highest Rank" },
     { src: "./images/HSR2.jpg", caption: "Honkai: Star Rail Currency Wars Highest Rank" },
     { src: "./images/MLA1.jpg", caption: "Former Mobile Legends: Adventure Server Leaderboards Player" }
-  ],
-  Tinker: [
-    { src: "./images/2ds.jpg", caption: "Nintendo 2DS Hardware Tinkering" },
-    { src: "./images/Calc.jpg", caption: "Casio Classwiz Tinkering" },
-    { src: "./images/Dell.jpg", caption: "Old Dell Laptop Tinkering" },
-    { src: "./images/Lenovo.jpg", caption: "Lenovo Legion Tinkering" },
-    { src: "./images/MDell.jpg", caption: "My Dell Laptop Tinkering" },
-    { src: "./images/MLenovo.jpg", caption: "My Lenovo Laptop Tinkering" }
-  ],
-  Likes: [
-    { src: "./images/Table.jpg", caption: "Organizing and Inventory Keeping" },
-    { src: "./images/Anime.jpeg", caption: "Anime (Currently shown: One Punch Man)" },
-    { src: "./images/Manga.jpg", caption: "Manga (Currently shown: Death Note)" },
-    { src: "./images/Visual Novels.jpg", caption: "Visual Novels (Currently shown: White Album 2)" },
-    { src: "./images/Games.jpg", caption: "Games (Currently shown: Tekken 8)" },
-    { src: "./images/Music.jpg", caption: "Music (Currently shown: Kazusa Touma WA2 Soundtrack)" }
   ]
 };
 
-let currentCategory = "Games";
+let currentCategory = "Gallery";
 let currentIndex = 0;
 
 const carouselImage = document.getElementById("carouselImage");
