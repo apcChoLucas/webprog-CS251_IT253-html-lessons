@@ -63,7 +63,6 @@ const galleryData = {
     { src: "./images/Kazusa.jpg", caption: "Kazusa" }
   ],
   Likes: [
-    { src: "./images/Takis.jpg", caption: "I love Takis 🫶🫶" },
     { src: "./images/Games.jpg", caption: "Games (Currently shown: Tekken 8)" },
     { src: "./images/Anime.jpeg", caption: "Anime (Currently shown: One Punch Man)" },
     { src: "./images/Manga.jpg", caption: "Manga (Currently shown: Death Note)" },
