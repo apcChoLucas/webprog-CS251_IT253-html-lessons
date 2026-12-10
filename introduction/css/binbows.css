@@ -58,12 +58,6 @@ body {
   gap: 16px;
 }
 
-.site-header h1 {
-  font-size: clamp(1.45rem, 2.1vw, 2.3rem);
-  font-weight: 300;
-  letter-spacing: -0.5px;
-}
-
 .bg-audio {
   height: 36px;
   max-width: 280px;

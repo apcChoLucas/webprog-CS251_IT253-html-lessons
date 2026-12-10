@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sancho Angelo S. Lucas | Personal Profile</title>
-  <link rel="stylesheet" href="css/binbows.css?version=1.6">
+  <link rel="stylesheet" href="css/binbows.css?version=1.7">
+  <link rel="stylesheet" href="css/style.css?version=1.0">
 </head>
 <body>
 
@@ -17,7 +18,7 @@
   <!-- // Header & Music Player -->
   <header class="site-header">
     <div class="header-left">
-      <h1>SanchOS '26</h1>
+      <div id="app">{{ message }}</div>
       <audio class="bg-audio" controls loop preload="metadata">
         <source src="./audios/bgmusic.mp3" type="audio/mpeg">
       </audio>
@@ -144,6 +145,9 @@
     <p id="lightboxCaption"></p>
   </div>
 
-  <script src="js/overall.js?version=1.6"></script>
+  <!-- // Vue 3 & Scripts -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="js/vue.js?version=1.0"></script>
+  <script src="js/overall.js?version=1.7"></script>
 </body>
 </html>
